@@ -1,0 +1,104 @@
+version: 2
+
+# -------------------------------------------------
+# SOURCES (raw data from BigQuery loaded via Prefect)
+# -------------------------------------------------
+sources:
+  - name: global_temperature
+    description: >
+      Raw daily temperature data for major cities worldwide.
+      Data is ingested via Prefect, staged in GCS as parquet,
+      and loaded into BigQuery.
+    database: my-temp-etl-12345
+    schema: global_temperature
+    tables:
+      - name: city_temperature
+        description: >
+          Raw city-level daily temperature observations.
+        columns:
+          - name: region
+            description: Geographic region (e.g. Africa, Europe, Asia)
+
+          - name: country
+            description: Country name
+
+          - name: state
+            description: State or province (nullable for non-US records)
+
+          - name: city
+            description: City name
+
+          - name: date
+            description: Observation date
+
+          - name: avgtemperature
+            description: Average daily temperature in Fahrenheit
+
+
+# -------------------------------------------------
+# MODELS (dbt-curated datasets)
+# -------------------------------------------------
+models:
+  - name: city_temperature_curated
+    description: >
+      Curated temperature dataset with derived date attributes,
+      temperature bands, and season classification.
+      This table is analytics-ready and intended for BI use.
+    columns:
+      - name: region
+        description: Geographic region
+        tests:
+          - not_null
+
+      - name: country
+        description: Country name
+        tests:
+          - not_null
+
+      - name: city
+        description: City name
+        tests:
+          - not_null
+
+      - name: date
+        description: Observation date
+        tests:
+          - not_null
+
+      - name: year
+        description: Year extracted from date
+        tests:
+          - not_null
+
+      - name: month
+        description: Month extracted from date
+        tests:
+          - not_null
+
+      - name: day
+        description: Day extracted from date
+        tests:
+          - not_null
+
+      - name: avgtemperature
+        description: Average daily temperature (Fahrenheit)
+        tests:
+          - not_null
+
+      - name: temperature_band
+        description: >
+          Categorized temperature bucket
+          (Freezing, Cold, Warm, Hot)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Freezing', 'Cold', 'Warm', 'Hot']
+
+      - name: season
+        description: >
+          Meteorological season derived from month
+          (Winter, Spring, Summer, Fall)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Winter', 'Spring', 'Summer', 'Fall']

@@ -1,0 +1,44 @@
+# Name your project! Project names should contain only lowercase characters
+# and underscores. This name will also be the BigQuery dataset dbt creates.
+name: 'global_temperature_dbt'
+version: '1.0.0'
+config-version: 2
+
+# This tells dbt which profile to use from ~/.dbt/profiles.yml
+profile: 'default'
+
+# Paths where dbt looks for different resources
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Where compiled SQL + artifacts go
+target-path: "target"
+
+# Folders removed by `dbt clean`
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# -------------------------------------------------
+# Model configuration
+# -------------------------------------------------
+# We separate models into:
+#   - staging (views): light cleanup, close to raw data
+#   - marts (tables): analytics-ready, curated data
+#
+# This is standard industry dbt structure.
+
+models:
+  global_temperature_dbt:
+
+    # Staging models (views)
+    staging:
+      +materialized: view
+
+    # Final analytics models (tables)
+    marts:
+      +materialized: table
