@@ -1,0 +1,57 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# macOS
+.DS_Store
+
+# Editor directories and files
+.vscode/
+.idea/
+
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+*.tfstate.backup
+crash.log
+
+# Terraform local override files
+override.tf
+override.tf.json
+*_override.tf
+
+# Terraform plan output
+tfplan
+
+# Python envs
+pip-wheel-metadata/
+build/
+dist/
+
+# Secrets / credentials
+.env
+*.pem
+*.key
+service-account-*.json
+
+# Prefect local DB / caches
+.prefect/
+# secrets
+*.json
+.gcp/
+.env
+.venv
+secrets/

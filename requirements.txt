@@ -1,0 +1,21 @@
+certifi==2025.11.12
+charset-normalizer==3.4.4
+idna==3.11
+numpy==1.26.4
+pandas==2.3.3
+
+# Prefect currently expects pydantic v1 APIs in this environment; pin to pydantic v1
+pydantic==1.10.13
+python-dateutil==2.9.0.post0
+pytz==2025.2
+requests==2.32.5
+six==1.17.0
+tzdata==2025.3
+urllib3==2.6.2
+prefect==2.7.7
+prefect-sqlalchemy==0.3.0
+prefect-gcp[cloud-storage]==0.3.0
+pyarrow==12.0.0
+pandas-gbq==0.22.0
+sqlalchemy==1.4.49
+psycopg2-binary==2.9.7
