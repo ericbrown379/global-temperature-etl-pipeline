@@ -1,67 +1,97 @@
 # global-temperature-etl-pipeline
 
-This repository contains an ETL pipeline (local -> GCS -> BigQuery) and Terraform infra for a GCS data lake.
+An end-to-end **modern data engineering pipeline** that ingests raw temperature data, stores it in a cloud data lake, transforms it into analytics-ready tables, and exposes it for business intelligence.
 
-Before pushing to GitHub
-- Remove any secrets and sensitive files from the repo (do NOT commit service account JSON keys or Terraform state).
-- Make sure `.gitignore` contains entries for virtualenvs, `.env`, Terraform state, and other local files. This repo includes a starter `.gitignore` and `.env.example`.
+This project demonstrates a full **ELT architecture** using Terraform, Prefect, Google Cloud Platform, dbt, and Looker Studio.
 
-Quick checklist to prepare the repo for GitHub
+---
 
-1) Verify no secret files in the working tree
+## 🧠 Project Overview
 
-```bash
-# show untracked files that might be secret
-git status --porcelain
-```
+The pipeline processes historical daily temperature data for major cities worldwide:
 
-2) If you have local credentials or state files tracked, remove them from the index but keep them locally
+- **Ingest** raw CSV data locally
+- **Orchestrate** ETL workflows using Prefect
+- **Store** data in Google Cloud Storage as Parquet
+- **Load** data into BigQuery
+- **Transform** data using dbt models and macros
+- **Visualize** curated data in Looker Studio
 
-```bash
-# example: if terraform.tfstate was committed
-git rm --cached terraform/terraform.tfstate || true
-# if you accidentally committed a key file, remove it similarly
-git rm --cached path/to/your-key.json || true
-git commit -m "remove sensitive files from index"
-```
+The result is a scalable, cloud-native analytics pipeline following industry best practices.
 
-3) If secrets were committed in the past and you need to purge them from history (careful):
+---
 
-- Recommended: use the BFG Repo Cleaner or git filter-repo. This rewrites history and requires force-push.
+## 🧰 Tools & Technologies Used
 
-Example (BFG):
-```bash
-# remove files named service-account-*.json from history
-bfg --delete-files 'service-account-*.json' 
-# then follow BFG instructions: git reflog expire --expire=now --all; git gc --prune=now --aggressive
-git push --force
-```
+### Infrastructure & Cloud
+- **Terraform**  
+  Infrastructure-as-Code (IaC) used to provision and manage cloud resources.
+  - Google Cloud Storage (data lake)
+  - BigQuery datasets (data warehouse)
 
-4) Use env vars for credentials
+- **Google Cloud Platform (GCP)**
+  - **Google Cloud Storage (GCS)** — raw and processed data lake (Parquet format)
+  - **BigQuery** — analytics data warehouse
+  - **Service Accounts & IAM** — secure authentication for Prefect and dbt
 
-- This repo expects you to set `GOOGLE_APPLICATION_CREDENTIALS` or `PREFECT_GCP_KEY_PATH`. See `.env.example` for names. Create a local `.env` (do not commit `.env`).
+---
 
-5) Add pre-push checks (recommended)
+### Data Ingestion & Orchestration
+- **Prefect**
+  - Workflow orchestration and task management
+  - Handles:
+    - Local CSV ingestion
+    - Pandas-based data cleaning
+    - Conversion to Parquet
+    - Upload to GCS
+    - Load into BigQuery
+  - Retry logic, logging, and observability via Prefect UI
 
-- Install and configure `pre-commit` and a secrets scanner like `detect-secrets` to prevent accidental commits of secrets.
+- **Python**
+  - Core ETL logic
+  - Libraries used:
+    - `pandas`
+    - `pyarrow`
+    - `prefect`
+    - `google-cloud-storage`
+    - `google-cloud-bigquery`
 
-Example:
-```bash
-pip install pre-commit
-pre-commit install
-# run scan locally
-pre-commit run --all-files
-```
+---
 
-6) Final sanity / push
+### Data Transformation
+- **dbt (Data Build Tool)**
+  - SQL-based transformations inside BigQuery
+  - Features used:
+    - Sources
+    - Models (staging and marts)
+    - Tests (`not_null`, `accepted_values`)
+    - Jinja macros
+    - Materialized tables
+  - Produces analytics-ready datasets
 
-```bash
-git add .
-git commit -m "Prepare repo for public GitHub - remove secrets, add .gitignore and docs"
-git remote add origin git@github.com:yourusername/global-temperature-etl-pipeline.git
-git push -u origin main
-```
+---
 
-If you want, I can:
-- add a `terraform/README.md` with the exact commands you used to create the bucket and export the output, or
-- add a `pre-commit` config that includes `detect-secrets` and a few basic linters.
+### Data Visualization
+- **Looker Studio**
+  - Connects directly to BigQuery
+  - Used to build dashboards and visual analytics
+  - Final data delivery layer for business users
+
+---
+
+### Dataset Source
+- **Kaggle**
+  - Dataset: *Daily Temperature of Major Cities*
+  - ~2.8 million rows of historical city-level temperature data
+  - CSV → Parquet → BigQuery
+
+---
+
+### Development & Tooling
+- **Git & GitHub** — version control and collaboration
+- **Python virtual environments** — dependency isolation
+- **pre-commit (recommended)** — linting and secret detection
+
+---
+
+## 📐 Architecture Overview
