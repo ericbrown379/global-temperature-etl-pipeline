@@ -95,3 +95,44 @@ The result is a scalable, cloud-native analytics pipeline following industry bes
 ---
 
 ## 📐 Architecture Overview
+---
+Local CSV
+↓
+Prefect (Python ETL)
+↓
+Google Cloud Storage (Parquet)
+↓
+BigQuery (Raw Tables)
+↓
+dbt (Transformations)
+↓
+BigQuery (Curated Tables)
+↓
+Looker Studio (Dashboards)
+
+## 📁 Repository Structure
+Local CSV
+↓
+Prefect (Python ETL)
+↓
+Google Cloud Storage (Parquet)
+↓
+BigQuery (Raw Tables)
+↓
+dbt (Transformations)
+↓
+BigQuery (Curated Tables)
+↓
+Looker Studio (Dashboards)
+
+## 📐 Run Prefect
+python src/etl_local_to_gcs.py
+python src/etl_gcs_to_bq.py
+prefect orion start (prefect orion start)
+## Run dbt Transformations
+dbt run
+dbt test
+
+4️⃣ Visualize in Looker Studio
+	•	Connect Looker Studio to BigQuery
+	•	Use curated dbt tables for dashboards
